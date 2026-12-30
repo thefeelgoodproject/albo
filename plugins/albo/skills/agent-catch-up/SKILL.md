@@ -5,10 +5,54 @@ description: Use for "agent catch up", "what's waiting on me", "go through agent
 
 # Agent catch-up
 
-Use the Albo connector for the queue. The person decides each item. After a decision,
-verify the result, confirm it briefly and show the next pending item **in the same reply**.
+Use the Albo connector for the queue. The person decides each item. This chat is only for
+decisions: after each one, hand the work to its own sub-thread and show the next pending item
+**in the same reply**, without waiting for the work to finish (see "Work in sub-threads").
 Keep going until the queue is clear or the person stops. "Skip for now" means later.
 Respect any scope the user gives, including a request to see only one item.
+
+## Work in sub-threads
+
+A sub-thread is a background agent this chat starts and hears back from: T3 Code `delegate_task`
+(async), Claude Code `Agent` in the background, Codex `spawn_agent`. If the host has none, or
+sub-threads can't reach the connectors a job needs, do that job here and then show the next card.
+
+| Here, with the person | In a sub-thread |
+|---|---|
+| The overview, every card, every question to the person, every yes | Checking the next cards (section 2) and fetching their videos, read only |
+| Agreeing the exact words and the rule to save | Delivering a decided answer and checking it landed (section 4), then saving its lesson (section 5) |
+| Private to-dos: agreeing the reply | Sending the agreed reply and updating its row (section 6) |
+| | Longer work the person asks for on a card: looking into something, a fix, a document |
+
+- **One decided card, one new sub-thread.** With two or more already running, start another for
+  the next card. Don't wait for one to free up. The one exception is the next rule.
+- **Same place, same sub-thread.** When a card writes to a conversation or brain page that a running
+  sub-thread is also writing to, send it to that one as a follow-up, to do after its first job. If the
+  first job stopped or failed, it leaves the second undone and reports both. If the host can't send
+  follow-ups, hold that job until the first is done and carry on with other cards.
+- **Get ahead.** While the person reads a card, have a sub-thread check the next two or three, read only:
+  the draft word for word, what changed since `asked_at`, rules that already cover it, links and videos.
+  If it isn't back when a card is due, check that card here. Re-check one that is more than a few minutes old.
+- Code changes get their own checkout, so they can't collide with each other or this one.
+
+A sub-thread knows nothing of this chat. Put all of this in its brief:
+
+> **Card:** title, `source_id`, slug, `asked_by`, links.
+> **Decided:** the person's answer, word for word, and the exact text to send (with the bot mention already verified), or "send nothing".
+> **Do:** the one route from section 4, 5 or 6, with the steps copied in, including re-reading the page first.
+> **Rule to save:** the agreed sentence and its page, or "none".
+> **Limits:** this card only. Don't change the words, don't ask the person, don't start other sub-threads. If the page
+> closed, the draft changed, someone wrote since, or anything is unclear, stop before sending and report it.
+> **Report:** one line: done, not done or stopped; what was sent where; the link; the rule saved. For a send that
+> timed out, say whether the message is in the thread.
+
+**When one reports back**, put one line above the next card ("✓ 2 · reply sent to Abbe"). If it
+reports while a card is waiting for an answer, give the line only: don't show another card, and
+don't take it as an answer. The person's next yes is for the last card shown. A job that stopped or failed
+goes to the end of the list as a card saying what happened. If a message to a creator or an email timed out,
+check the thread before sending again: two sends reach a real person twice. A Slack approval that
+didn't land is never posted again; give the card link to tap. Never say something is sent or done until its
+sub-thread says so; until then it is "being sent".
 
 ## 1. Collect
 
@@ -65,11 +109,13 @@ in the same message:
 > **So it doesn't come back:** the rule you'd save, in one sentence, or "one-off, nothing to save".
 > [Slack card](…) · [ticket / chat / video](…)
 >
-> **Approve, edit (tell me what to say), skip, or later?**
+> **Approve, edit (tell me what to say), skip, or later?** (With a task on the card: **Tell me when it's done, or edit, skip, or later?**)
 
 Before writing the card, read the page in `playbook` and `search` the brain for the topic. If a
 rule already covers it, say so on the card with a link: the fix is then why the agent missed the
 rule (wrong page, buried, contradicted elsewhere), not a second copy of it.
+
+When sub-threads are running, start the card with one line: "Working on: 1 (reply to Abbe), 3 (payout page)".
 
 Then stop and wait. Show one full card per message. You can't judge a video, so never
 recommend passing one.
@@ -123,7 +169,7 @@ For older `albo` cards, give the Slack link and ask the person to use the card c
 | Edit, answer, "done" | `<@BOT_ID> ` + their words. Line breaks are lost, so for a message with paragraphs give the card link and the text to paste under **Edit** |
 | Later | Send nothing; keep it for the closing list |
 
-- **The task comes before the answer.** When the draft says `Do (<person>)`, or the ask says
+- **The task comes before the answer.** Move on to the next card while they do it. When the draft says `Do (<person>)`, or the ask says
   "answer done once…", approving doesn't do it. Wait until they say it's done, check it if you
   can, then send "done". If they ask you to do the task, that is a separate action. Respect the scope of their authorization. For account changes, follow the authorized support procedure and verify identity first. Without that procedure, leave the change to the account owner or support team.
 - **In the `albo` brain, never send the draft yourself.** The agent wakes and sends it, and two
@@ -133,7 +179,8 @@ For older `albo` cards, give the Slack link and ask the person to use the card c
   agent runs. For a card they tapped, re-read before counting it. If it didn't land, say so and
   give the card link; don't post again.
 
-Save the lesson (section 5), confirm both in one line, then show the next card.
+The sub-thread does the delivery, this check and the lesson (section 5). Here, say in one line what it
+has been given, then show the next card straight away.
 
 ### Send a creator's reply without a tap
 
@@ -141,7 +188,8 @@ Only on a route where direct delivery is allowed and all of these hold: the ask 
 `payouts`, the draft is only a message to one creator, and the person has seen the exact words
 and said yes to them. Then, in this order:
 
-1. Re-read the creator's thread. If they or we wrote after the ask, show that instead of sending.
+1. Re-read the creator's thread. If they or we wrote after the ask, show that instead of sending. A message
+   sent for an earlier card in this catch-up doesn't count, as long as this card was shown with it in mind.
 2. Send the exact words from the person's own account: `inbox_send` with `support_channel_id` for
    SideShift, or `adminWhatsapp` `send` to `chat.jid` when the chat is in their WhatsApp. Leave out
    the `To:` line. If a send times out, check the thread before trying again.
@@ -157,8 +205,8 @@ and said yes to them. Then, in this order:
 
 ## 5. Save the lesson
 
-Do this after every decision, before the next card. It matters most when you sent the reply and
-closed the ask yourself: `close` is not an answer, so the agent never learns from it.
+Agree the rule here, before handing the card over; its sub-thread writes it down after delivering. It matters most when the reply was sent and
+the ask closed directly: `close` is not an answer, so the agent never learns from it.
 
 1. **Is it a rule or a one-off?** A rule would settle the next ask like it: "videos made for
    another app count as a sample", "no opening for new campaign managers". Whether one person's
@@ -182,6 +230,7 @@ closed the ask yourself: `close` is not an answer, so the agent never learns fro
 4. **Write it.** `get_page` with `include_content: true`, then `edit_page` with `expected_revision` set to its latest `revision`:
    one line under **Learned** (or in the section for that topic when the page has no Learned),
    `- <date>: <when this happens, do this>. <why, if they said>. (<who decided>) [[<question slug>]]`.
+   If the revision changed (another sub-thread saved a rule), read the page again and redo the edit on the new text.
    When it contradicts a rule already there, change that rule instead of adding a second one:
    two rules that disagree cause the next ask. Someone else's page (its `owner`) is changed by its
    owner: use `ask` with `kind: suggest_shared` and them as the assignee.
@@ -211,7 +260,9 @@ Change only the matching row with `edit_page` and the latest `expected_revision`
 
 ## 7. Close
 
-When the list is done or they stop: what was answered, what is parked for later, what still
-needs a tap or a task from them (with links), and other people's open asks by owner. List the
+When the list is done or they stop, say straight away what is still running and what needs them. Give the full
+close once the sub-threads have reported; one that never does is listed as "not confirmed", with its link. The close:
+what was answered, what is parked for later, what still
+needs a tap or a task from them (with links; they can say "done" here later and you send it), and other people's open asks by owner. List the
 rules saved, each with a link to its page, so they can undo one. If an ask will still come back
 (a rule they didn't want, or an agent that ignored one), name it and say what would stop it.
