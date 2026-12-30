@@ -23,13 +23,12 @@ The reviewer account and positive/negative cases are the same as those in `opena
 - Public repository: `https://github.com/thesortdapp/albo`
 - Plugin path: `plugins/albo`
 - Included connector: `https://mcp.albo.inc/mcp`
-- Included skills: `find`, `save`, `plan`, `organize`, `recommend`, `brain`, `remember`, `team-skills`, `tidy`, `think`, `create-agent`
+- Included skills: `find`, `save`, `plan`, `organize`, `recommend`, `brain`, `remember`, `team-skills`, `tidy`, `think`, `agent-catch-up`, `create-agent`
 - Submission page: `https://claude.ai/directory/manage/new/plugin`
 - Source license: MIT
 - Intended audience: users aged 13 and over, including ages 13–17
 
-Directory data-handling declarations: reads and stores personal data; the skills
-use only the declared Albo connector; saved content is retained longer than 30
+Directory data-handling declarations: reads and stores personal data; the plugin declares the Albo connector. Catch-up can use separately connected messaging tools and an optional local video helper. Saved content is retained longer than 30
 days; intended for users under 18. The publisher must complete the live
 compliance attestations before submission.
 
