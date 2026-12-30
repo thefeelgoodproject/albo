@@ -22,7 +22,10 @@ one ask, or the person wants it all here: use "In one chat" below.
 1. Make a queue folder with `mktemp -d`. In `queue.md` write one numbered line per ask, in order: title, `source_id`, slug.
    Asks about the same person, conversation or brain page share one line, so one thread takes them, one after the other. Below the lines,
    list other people's open asks by owner, for the close.
-2. Open a sub-thread for line 1 and one for line 2.
+2. Start **five sub-threads by default**, or fewer if there are fewer independent queue lines.
+   Respect an explicit thread count from the person. With one thread requested, use "In one chat".
+   Claim the first available lines in order, one per thread, before launching them in parallel.
+   Count grouped asks as one line. Never open a thread for an empty slot or another owner's asks.
 3. Reply with the overview table and a link to each sub-thread, and stop. Nothing else happens in the main thread: no cards, no answers,
    no progress, no close.
 
@@ -36,13 +39,15 @@ the launch fails, remove both the claim and the status file and say so:
 
 1. Set `asking`. Check the ask is live (section 2), show its card (section 3) and wait. Everything about this ask happens
    here: questions, edits, videos. Agree the exact words and the rule to save before starting the work.
-2. **On the answer, set `working` before anything else** (`yours` if it now waits for them to do or tap something). If no other thread says `asking`
-   and a line is unclaimed, open a sub-thread for it. With two threads working, that makes a third. Then say where the next ask is, with its link.
+2. **On the answer, set `working` before anything else** (`yours` if it now waits for them to do or tap something).
+   A working thread keeps its place and takes the next line in step 5. Even if all threads are working, do not open extras.
+   A thread parked at `yours` may hand its place to one new sub-thread for the next unclaimed line. Link it in the reply.
+   When the parked task finishes, close it without taking another line.
 3. Do the work: deliver, check it landed, save the lesson (sections 4 to 6). "Later" sends nothing; "skip" is delivered like any answer.
    "I'll do it later" about a task is `yours`: the ask stays here until they say it's done, and any other
-   asks on this line move to a new line at the end of `queue.md` for another thread, before the check in step 2. If something changed and they need to decide again, set `asking` and show the card again.
+   asks on this line move to a new line at the end of `queue.md` for another thread, before handing off its place in step 2. If something changed and they need to decide again, set `asking` and show the card again.
 4. Add one line per ask to `<queue>/results.md`: what was decided, what was sent where, the rule saved, what is still open. Say it in the thread.
-5. Take the next ask **on this line**; when there are none, claim the next free line. Show its card in the same reply.
+5. Take the next ask **on this line**; when there are none, claim the next free line with `mkdir` and reuse this thread. Mark the old status file `done` and write `asking` and this same link to the new status file. Show its card in the same reply.
 6. Nothing left to take: set `done` and link the threads that say `asking` or `yours`.
 7. When this thread sets `done` or `yours`, no line is unclaimed, every claimed line has a result or a status file, and every other thread says `done` or `yours`, it is the last: `mkdir <queue>/closing`, and if that works give the
    close (section 7) here. A thread that finishes a `yours` ask after the close just says so.
