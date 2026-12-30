@@ -118,7 +118,7 @@ These need the Albo brain tools, which the connector offers to members of an Alb
 | Team skills | `team-skills` skill | automatic | A task matches one of your team's skills: `list_skills`, then `get_skill`, then follows its steps |
 | Tidy | `tidy` skill | `/albo:tidy` | "Tidy my brain" or a scheduled run: previews orphans, contradictions, stale pages, duplicates and broken links read-only, then fixes only what you approve |
 | Think | `think` skill | `/albo:think` | Deeper "why", "how has it changed", "what are we missing" questions: `synthesize` or `think` for a cited answer across many pages |
-| Agent catch-up | `agent-catch-up` skill | `/albo:agent-catch-up` | Review agent questions, team tasks and private to-dos one at a time, while sub-threads carry out what you decided. Codex users can invoke `$albo:agent-catch-up`. |
+| Agent catch-up | `agent-catch-up` skill | `/albo:agent-catch-up` | Review agent questions, team tasks and private to-dos. Where the app supports threads, the asks are shared out over sub-threads that each work through one at a time. Codex users can invoke `$albo:agent-catch-up`. |
 | Create agent | `create-agent` skill | `/albo:create-agent` | "Create an agent", "make a bot that…", "give Eileen her own copy of my campaign manager", "connect this routine to Albo": follows the agent standard (`agent_standard`), creates or remixes the agent with `connect_agent`, sets up its routine and wake on answer, and runs it once |
 
 ## Fallback zip
