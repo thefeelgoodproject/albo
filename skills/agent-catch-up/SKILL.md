@@ -90,11 +90,11 @@ continue with the rest. Never switch identities or sources to bypass missing acc
    from email, Slack and calls. `open` and `not sure` rows join the list as cards, see section 6. Nobody else can
    see these, so never copy one into another brain, a task or a team channel.
 
-7. **Creator Review for Isaac.** Once per catch-up before dividing the queue, if `access.member` is
+7. **Creator applications for Isaac.** Once per catch-up before dividing the queue, if `access.member` is
    `isaac` in FG and the scope includes creator decisions, sync the production queue below. Do this even
    when there are no agent questions. Repeat when refreshing the inbox. No other reviewer is in scope.
 
-### Sync individual Creator Review asks
+### Sync individual applications through the Albo plugin
 
 - Read `adminCreatorPipeline` with `action: "applicants", limit: 100`. Filter the response yourself to
   `ownerName: "Isaac"` across all markets. Follow any continuation. If capped without a cursor, warn
@@ -102,21 +102,42 @@ continue with the rest. Never switch identities or sources to bypass missing acc
 - Compare each pipeline UUID with open hiring questions assigned to Isaac, including their bodies and
   portfolio links. Reuse a matching applicant decision by UUID or verified SideShift ID. Never match
   by display name alone. A batch reminder does not count. Keep unrelated negotiations separate.
-- For each missing decision call `ask` once with `source_id: "albo-marketing"`,
+- During read-only checks report missing decisions locally and skip all creates and closures.
+  Otherwise for each missing decision call `ask` once with `source_id: "albo-marketing"`,
   `asked_by: "agents/creator-review/isaac"`, `assignee: "isaac"`, `slack: false`, and the pipeline UUID
   as `request_id` for the first review. For a verified new review after closure, use a stable UUIDv5
   with the pipeline UUID as namespace and the new sample ID or stage change timestamp as name.
   Title: Review <display name> (<market>) · <first six UUID characters>. Include the full pipeline ID
-  and sample count in the situation, the Creator Review link (https://admin.albo.inc/creator-review)
-  and available SideShift profile in links. Ask whether to bring them on, request more, hold or decline.
+  and sample count in the situation. Include the available SideShift profile as a reference.
+  Ask whether to bring them on, request more, hold or decline.
   Verify the open assignment, add each source and slug to this walkthrough once, and report any gaps.
   Never message creators or change their status during sync.
 - Before presenting one, refresh `adminCreatorPipeline` with `action: "get"` and the pipeline ID.
   Check ownership, stage and latest events. Close only this sync's stale ask on verified reassignment
   or completed decision, stating the evidence. For pending decisions show fresh sample videos (section 3).
-  Check actual chat history before proposing a reply. Follow section 4 and use Creator Review's decision
-  action for approved decisions, checking whether it sends the reply itself. Never send twice.
-  Verify completion before closing the individual ask. Leave deferred items open.
+  Use the applicant workflow below for the decision and delivery.
+
+### Isaac's applicant decisions (overrides the general routing in sections 2–4)
+
+Use only the production Albo plugin for this workflow, including existing questions that refer to
+Creator Review. Never open or route Isaac to the dashboard, Slack controls, a browser or a separate
+messaging connector. A scheduled read-only check may prepare the card but must make no external writes.
+
+- Match the applicant to their WhatsApp chat with `adminWhatsapp` chats and messages. Verify the number
+  and sample message IDs. Fetch the videos with media and show them inline, oldest first. If the plugin
+  cannot verify the chat or retrieve a sample, state the gap. Never guess a recipient.
+- Show the exact proposed WhatsApp message from the current pipeline drafts alongside the samples,
+  including the take-on message when offering that choice. Ask Isaac for the decision in chat.
+  His choice approves the matching wording already shown. If it was missing or changed, show only
+  that text for approval. A hold or deferral sends nothing unless he explicitly requests a message.
+- Recheck the question, pipeline and WhatsApp history immediately before delivery. Use `adminWhatsapp`
+  send once with the verified chatJid and approved text. Verify the outgoing message in messages.
+  On timeout or uncertain delivery, check history before retrying. Never resend a verified message
+  because the pipeline or question is still open.
+- Record verified contact through the plugin when needed. Use a supported decision action only if
+  available and check for automatic delivery first. Never force a restricted stage change. Report
+  message delivery and onboarding status separately. Keep any unfinished action open and report
+  missing plugin capability here. Close the matching ask through Albo only after verified completion.
 
 If the queue cannot be read, explain which Albo access is missing. Distinguish a missing personal inbox from a failed read. An empty result from a failed call is
 not "nothing to do".
