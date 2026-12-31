@@ -32,7 +32,7 @@ the [installation guide](https://mcp.albo.inc/install.md).
 
 The bundled library skills are `recommend`, `find`, `save`, `organize`, and
 `plan`. The brain skills are `brain`, `remember`, `team-skills`, `tidy`,
-`think`, `agent-catch-up`, and `create-agent`; they run only when the connector offers brain tools. Catch-up reads the queue through Albo and can use separately connected messaging tools to check sources and deliver approved replies. Optional local video previews use ffmpeg and, for social links, uvx and yt-dlp. Without them the skill shows links.
+`think`, `agent-catch-up`, and `create-agent`; they run only when the connector offers brain tools. Catch-up reads the queue through Albo and can use separately connected messaging tools to check sources and deliver approved replies. Optional local video previews use curl, ffmpeg and ffprobe with direct media links from SideShift or the original attachment. Without them the skill shows links.
 It cannot make reservations or delete your entire library.
 
 ## Data handling

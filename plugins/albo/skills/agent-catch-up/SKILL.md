@@ -153,14 +153,20 @@ recommend passing one.
 
 When the ask has videos, the person should watch them in the card, not go looking for them:
 
-1. Get a link that can be downloaded, just before you need it. **SideShift** (the ask links an
+1. Get a link that can be downloaded, just before you need it. **SideShift inbox** (the ask links an
    `app.sideshift.app/inbox/<id>`): `inbox_query` as in step 2 and take each video attachment's
    `url`, which lasts 5 minutes. Use this even when the page has `video` / `videos`: those copies
    need a sign-in or have expired, and newer videos may have arrived since. **WhatsApp**:
-   `adminWhatsapp` `media` with the chat and message id. **TikTok, Instagram, YouTube**: the link.
+   `adminWhatsapp` `media` with the chat and message id. **Published SideShift posts**: use
+   `videoCopyUrl` from the review queue or SideShift `analytics_query` with `view=videos` and
+   `full=true`. Match platform, post ID, creator and campaign. Fetch the HTTPS file on
+   `video.sideshift.app` directly. Refresh the matching row once if the copy is missing or expired.
+   If still unavailable, show the original post link and mark footage unavailable. Never scrape
+   social pages or run a downloader to resolve them. For other social links, use an available
+   direct file or show the link.
 2. Prefer native inline playback when available. On a local host with shell access, optionally run
    `bash <this skill's folder>/scripts/inline-video.sh "<url>" "<scratchpad>/videos/<name>-1.mp4"`, one
-   per video, at the same time. It needs `ffmpeg`, and `uv` for social links.
+   per video, at the same time. It needs `curl`, `ffmpeg` and `ffprobe`.
 3. Put each on its own line under **You need to**, oldest first, as `![Abbe, video 1 (2:00)](/absolute/path/abbe-1.mp4)`.
 
 Include the original post or conversation link as a fallback. Keep temporary signed URLs private. If the host cannot run the helper or
