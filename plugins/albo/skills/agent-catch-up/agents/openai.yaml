@@ -1,7 +1,7 @@
 interface:
   display_name: "Albo agent catch-up"
   short_description: "Review open agent questions, team tasks and private to-dos"
-  default_prompt: "Use $agent-catch-up to show what needs my attention, one item at a time."
+  default_prompt: "Use $agent-catch-up to review what needs my attention in up to five parallel threads, one item per thread at a time."
 dependencies:
   tools:
     - type: "mcp"
