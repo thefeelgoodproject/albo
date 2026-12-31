@@ -90,6 +90,34 @@ continue with the rest. Never switch identities or sources to bypass missing acc
    from email, Slack and calls. `open` and `not sure` rows join the list as cards, see section 6. Nobody else can
    see these, so never copy one into another brain, a task or a team channel.
 
+7. **Creator Review for Isaac.** Once per catch-up before dividing the queue, if `access.member` is
+   `isaac` in FG and the scope includes creator decisions, sync the production queue below. Do this even
+   when there are no agent questions. Repeat when refreshing the inbox. No other reviewer is in scope.
+
+### Sync individual Creator Review asks
+
+- Read `adminCreatorPipeline` with `action: "applicants", limit: 100`. Filter the response yourself to
+  `ownerName: "Isaac"` across all markets. Follow any continuation. If capped without a cursor, warn
+  about incomplete coverage. Never infer a decision from a missing row or a failed read.
+- Compare each pipeline UUID with open hiring questions assigned to Isaac, including their bodies and
+  portfolio links. Reuse a matching applicant decision by UUID or verified SideShift ID. Never match
+  by display name alone. A batch reminder does not count. Keep unrelated negotiations separate.
+- For each missing decision call `ask` once with `source_id: "albo-marketing"`,
+  `asked_by: "agents/creator-review/isaac"`, `assignee: "isaac"`, `slack: false`, and the pipeline UUID
+  as `request_id` for the first review. For a verified new review after closure, use a stable UUIDv5
+  with the pipeline UUID as namespace and the new sample ID or stage change timestamp as name.
+  Title: Review <display name> (<market>) · <first six UUID characters>. Include the full pipeline ID
+  and sample count in the situation, the Creator Review link (https://admin.albo.inc/creator-review)
+  and available SideShift profile in links. Ask whether to bring them on, request more, hold or decline.
+  Verify the open assignment, add each source and slug to this walkthrough once, and report any gaps.
+  Never message creators or change their status during sync.
+- Before presenting one, refresh `adminCreatorPipeline` with `action: "get"` and the pipeline ID.
+  Check ownership, stage and latest events. Close only this sync's stale ask on verified reassignment
+  or completed decision, stating the evidence. For pending decisions show fresh sample videos (section 3).
+  Check actual chat history before proposing a reply. Follow section 4 and use Creator Review's decision
+  action for approved decisions, checking whether it sends the reply itself. Never send twice.
+  Verify completion before closing the individual ask. Leave deferred items open.
+
 If the queue cannot be read, explain which Albo access is missing. Distinguish a missing personal inbox from a failed read. An empty result from a failed call is
 not "nothing to do".
 
