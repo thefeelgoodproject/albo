@@ -11,6 +11,33 @@ answer, does the work, then takes the next ask. While one is working, the person
 Keep going until the queue is clear or the person stops. "Skip for now" means later.
 Respect any scope the user gives, including a request to see only one item.
 
+## Isaac's cards stay in chat
+
+For Isaac in FG, apply this to **every card**, including older asks and every sub-thread.
+It overrides the Slack, dashboard and manual approval routes below. Include this rule in each
+sub-thread brief. Scheduled read-only checks only present cards. Never act from a schedule.
+
+- Put everything needed to decide in this chat on the first card. Show the evidence and inline
+  videos, the exact action for each offered choice, the recipient, channel and full outgoing
+  wording if it sends anything. State when nothing will be sent. Include any amount, currency,
+  timing and commitment. Links are optional references. Never ask Isaac to open another app,
+  paste an answer, press a button elsewhere or repeat the same decision.
+- One clear chat reply, including “go for it” for a single proposed action or “bring her on”
+  for the displayed take-on option, authorizes that choice on that card only. Carry it out here.
+  A precise edit authorizes the edited version. If material terms or wording changed or were
+  missing, ask only about that gap here. A question is not approval. Later means leave open.
+- Use the Albo plugin alone for UGC decisions and delivery, including applicants, content,
+  creative tests, briefs, creator replies, contracts and payouts. Use the applicant procedure
+  in section 1 for applicants. Do not fall back to a browser, Slack or a separate sending tool.
+  For other cards use the authorized action in the appropriate connector from chat.
+  Preserve assigned ownership, agent-only delivery and any required safeguards.
+- Recheck the live source before acting. For a decision-only ask, record the chat decision
+  and verify settlement. For an action, execute only the approved scope, check for automatic
+  sends, verify the outcome and then close the matching ask. A reply or closure alone does
+  not execute an action. If the plugin cannot perform it, state exactly what remains here,
+  keep it pending and retain the decision so Isaac need not answer again. Never infer approval
+  for a payout, contract or outreach from a different action.
+
 ## Work in sub-threads
 
 A sub-thread is a thread the person can open and reply in (T3 Code: `t3_thread_launch`). Running this skill is
@@ -222,12 +249,17 @@ Include the original post or conversation link as a fallback. Keep temporary sig
 play video, give the link directly. Never upload private video to show it. Remove only
 temporary copies made for this catch-up at the close.
 
-Use the Slack permalink returned for the card. Otherwise link to the Albo page at
+For Isaac, omit Slack approval links. For other reviewers, use the Slack permalink if available, else link to the Albo page at
 `https://albo.inc/brain/files?source=<source_id>&slug=<slug>` with URL-encoded values.
 
 ## 4. Deliver the answer
 
-Never edit a question page to simulate an answer. For Slack approvals, verify the
+Never edit a question page to simulate an answer. For Isaac, follow “Isaac's cards stay in chat”
+and skip the Slack routing below. Keep the verification and duplicate prevention rules.
+
+### Slack routing for other reviewers
+
+For Slack approvals, verify the
 workspace and resolve the bot mention from the original card's author and the team's
 instructions. Replace `<@BOT_ID>` below with the verified mention. If the card, bot or
 delivery route is unavailable, show the manual action and keep the question pending.
@@ -272,7 +304,8 @@ and said yes to them. Then, in this order:
 
 1. Re-read the creator's thread. If the reply is already there, close under section 2 without resending. Show only changes that need a decision. A message
    sent for an earlier card in this catch-up doesn't count, as long as this card was shown with it in mind.
-2. Send the exact words from the person's own account: `inbox_send` with `support_channel_id` for
+2. For Isaac's UGC replies use only the Albo plugin and the verified conversation, including
+   `adminWhatsapp` for WhatsApp. For other reviewers send the exact words from the person's own account: `inbox_send` with `support_channel_id` for
    SideShift, or `adminWhatsapp` `send` to `chat.jid` when the chat is in their WhatsApp. Leave out
    the `To:` line. If a send times out, check the thread before trying again.
 3. Straight away, close the ask so the agent doesn't send it too: `ask` with `asked_by` (from the
