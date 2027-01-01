@@ -1,6 +1,6 @@
 ---
 name: agent-catch-up
-description: Use for "agent catch up", "what's waiting on me", "go through agent asks", or clearing the Albo agent inbox. Review open questions, teammate tasks and private to-dos one at a time.
+description: Use for "agent catch up", "what's waiting on me", "go through agent asks", "what do the agents need from me", or "clear my inbox" for the Albo agent inbox. Review open questions, teammate tasks and private to-dos one at a time.
 ---
 
 # Agent catch-up
@@ -24,6 +24,16 @@ sub-thread brief. Scheduled read-only checks only present cards. Never act from 
   wording if it sends anything. State when nothing will be sent. Include any amount, currency,
   timing and commitment. Links are optional references. Never ask Isaac to open another app,
   paste an answer, press a button elsewhere or repeat the same decision.
+- On every UGC card, including scheduled checks and sub-threads, lead with **Conversation so far**.
+  Read the actual exchange through Albo, including Isaac's outgoing messages, creator replies,
+  pipeline events and prior decisions across available channels. Go back to the original brief
+  and any intervening rounds. Summarize in two or three sentences what each side asked for,
+  promised or sent, what changed and what remains open. Distinguish a draft from a sent request.
+- Show **Extra requests so far** even when there were none. Count distinct rounds after the
+  original ask, with dates, requested changes or extra samples and what came back. Count a
+  reminder or the same request on two channels once. Say whether the proposed next step repeats
+  an earlier request or adds a new one. Avoid requesting work already supplied. If history is
+  incomplete, name the gap and mark the count unknown instead of assuming zero.
 - One clear chat reply, including “go for it” for a single proposed action or “bring her on”
   for the displayed take-on option, authorizes that choice on that card only. Carry it out here.
   A precise edit authorizes the edited version. If material terms or wording changed or were
@@ -62,7 +72,7 @@ one ask, or the person wants it all here: use "In one chat" below.
 next line. Write `asking` to `<queue>/thread-<n>`, then launch it in the project root, titled with the ask, and add its link to that file. If
 the launch fails, remove both the claim and the status file and say so:
 
-> Use the agent-catch-up skill as a sub-thread. Queue folder: `<path>`. Line `<n>` is claimed for you; your status file is `thread-<n>`. Show priority and deadline on each card.
+> Use the agent-catch-up skill as a sub-thread. Queue folder: `<path>`. Line `<n>` is claimed for you; your status file is `thread-<n>`. Show priority and deadline on each card. Include the conversation recap and extra request history on every UGC card.
 
 **Each sub-thread** repeats this. Its status file keeps its link and one of `asking`, `working`, `yours` (waiting for the person to do or tap something) or `done`:
 
@@ -223,6 +233,9 @@ in the same message:
 >
 > **Approve, edit (tell me what to say), skip, or later?** (With a task on the card: **Tell me when it's done, or edit, skip, or later?**)
 
+For UGC, put the conversation recap and extra requests above the samples and choices.
+For any card, flag changes since the original ask and say which sources could not be checked.
+
 Before writing the card, read the page in `playbook` and `search` the brain for the topic. If a
 rule already covers it, say so on the card with a link: the fix is then why the agent missed the
 rule (wrong page, buried, contradicted elsewhere), not a second copy of it.
@@ -251,7 +264,7 @@ When the ask has videos, the person should watch them in the card, not go lookin
 3. Put each on its own line under **You need to**, oldest first, as `![Abbe, video 1 (2:00)](/absolute/path/abbe-1.mp4)`.
 
 Include the original post or conversation link as a fallback. Keep temporary signed URLs private. If the host cannot run the helper or
-play video, give the link directly. Never upload private video to show it. Remove only
+play video, give the link directly. Never upload private video to show it. In a terminal, give local file paths and open them only on request. If a download fails, flag it and give the source link. Remove only
 temporary copies made for this catch-up at the close.
 
 For Isaac, omit Slack approval links. For other reviewers, use the Slack permalink if available, else link to the Albo page at
@@ -320,7 +333,17 @@ and said yes to them. Then, in this order:
 
 Verify closure under section 2 even when the reply was sent in a previous session.
 
+### Changing a customer's sign-in email
 
+For an authorized support request, read the ticket with `adminSupport` and verify both addresses.
+Require a reply to mail sent to the new address and independent proof of control of the existing
+account, such as a reply from its current address. A name, username, account ID or From header
+alone is insufficient. If proof is missing, leave the request open for confirmation from the
+current address. Stop if another user or sign-in identity has the new address.
+Use the team's approved account-change procedure only. Match both the account ID and old email,
+change only the email and update timestamp, preserve linked identities including Apple sign-in,
+and verify exactly one matching account changed. Report the proof used without exposing private
+details and mark done only after verification. Without authorized access, leave it with support.
 
 ## 5. Save the lesson
 
